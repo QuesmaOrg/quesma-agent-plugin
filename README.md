@@ -1,4 +1,4 @@
-# Quesma plugin for Claude Code
+# Quesma plugin for Claude Code and Codex
 
 [Quesma](https://quesma.com) shows what an organization's coding agents did and what it cost. This
 plugin brings that data into Claude Code and Codex. Ask it in plain words and get the answer as a
@@ -27,7 +27,8 @@ What it needs:
 - macOS or Linux. The token is kept in the macOS keychain, or in a `0600` file under
   `~/.config/quesma` elsewhere. On Windows nothing is known to block sign-in, queries, charts,
   briefs and reports, with the token in that file under the user profile, but none of it has been
-  run there yet, and the audits need a shell with `jq`;
+  run there yet;
+- `jq` on the `PATH` for the audits;
 - a Claude Code release with hooks modules for the coloured charts. Without them the commands and
   skills still work, and answers come as plain text.
 
@@ -226,8 +227,7 @@ A release sets the same version in `.claude-plugin/plugin.json`, `.claude-plugin
 and `.codex-plugin/plugin.json`; CI fails when they differ. The MCP server reads it from
 `.claude-plugin/plugin.json`.
 
-The images in `docs/images/` are the hooks module's own output for sample data: the test harness
-returns the drawn tree, which is laid out on a monospace grid and saved as PNG.
+The images in `docs/images/` show the hooks module's drawing of sample data.
 
 ## Security
 
