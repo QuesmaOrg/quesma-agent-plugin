@@ -1,0 +1,28 @@
+name: Bug report
+description: The plugin does something wrong in Claude Code or Codex
+labels: [bug]
+body:
+  - type: dropdown
+    id: host
+    attributes:
+      label: Host
+      options:
+        - Claude Code
+        - Codex CLI
+        - Codex app
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      description: The plugin version (`/quesma:status` or `.claude-plugin/plugin.json`), the host's version, and the OS. For example "0.2.7, Claude Code 2.1.332, macOS 15.1".
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+      description: What you did, what happened, what you expected. Do not paste tokens, query results with real data, or session content.
+    validations:
+      required: true
