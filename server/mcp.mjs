@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The plugin's MCP server: Quesma's connector as four tools. stdio, newline-delimited
+// The plugin's MCP server: Quesma's connector as tools. stdio, newline-delimited
 // JSON-RPC, no dependencies. The token is read from the credential store on every call and sent in
 // the Authorization header; it is never an argument, never in a result, never in the model's context.
 
