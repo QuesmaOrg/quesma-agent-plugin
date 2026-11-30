@@ -1,0 +1,20 @@
+{
+  "name": "quesma",
+  "version": "0.2.7",
+  "description": "Ask your organization's coding agent data from Codex, and keep AGENTS.md, DESIGN.md and skills honest against what agents actually did.",
+  "author": { "name": "Quesma" },
+  "license": "Apache-2.0",
+  "skills": ["./skills/", "./codex/skills/"],
+  "mcpServers": "./codex/mcp.json",
+  "hooks": "./codex/hooks.json",
+  "commands": [],
+  "interface": {
+    "displayName": "Quesma",
+    "shortDescription": "Quesma data and instruction audits",
+    "developerName": "Quesma",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "defaultPrompt": ["Which repositories spent the most on agents in the last 30 days?"],
+    "brandColor": "#e07a62"
+  }
+}

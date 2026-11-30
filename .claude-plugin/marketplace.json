@@ -1,0 +1,13 @@
+{
+  "name": "quesma",
+  "owner": { "name": "Quesma" },
+  "metadata": { "description": "Quesma in coding agents" },
+  "plugins": [
+    {
+      "name": "quesma",
+      "version": "0.2.7",
+      "source": "./",
+      "description": "Quesma in Claude Code: the lake as tools, and skills that audit agent instructions."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  plugin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - run: npm install --global @anthropic-ai/claude-code@2.1.312
+      - run: claude plugin validate .
+      - run: claude plugin test .
+      - run: node --test tests/*.test.mjs
+
+  # A leak is more likely data than code: real names or costs in a test fixture.
+  leaks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Token shapes
+        run: |
+          if git grep -n -I -E -e 'qst_[A-Za-z0-9_-]{16,}|sk-(ant|or|proj)-[A-Za-z0-9_-]{16,}|xox[abprs]-[A-Za-z0-9-]{10,}|gh[opsu]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|AGE-SECRET-KEY-' -- . ':!.github/workflows/ci.yml'; then
+            echo "::error::a credential-shaped string is in the tree"; exit 1
+          fi
+      # The list of real names is a repository secret, one name per line, so it is not public itself.
+      - name: Real names
+        env:
+          LEAK_NAMES: ${{ secrets.LEAK_NAMES }}
+        run: |
+          # A fork's pull request gets no secrets, so it can only skip; main must never pass unscanned.
+          if [ -z "$LEAK_NAMES" ]; then
+            if [ "$GITHUB_EVENT_NAME" = push ]; then echo "::error::LEAK_NAMES is not set"; exit 1; fi
+            echo "LEAK_NAMES is not set; skipped"; exit 0
+          fi
+          printf '%s\n' "$LEAK_NAMES" | sed '/^$/d' > "$RUNNER_TEMP/names"
+          if git grep -q -i -w -I -F -f "$RUNNER_TEMP/names"; then
+            echo "::error::a name from LEAK_NAMES is in the tree (not printed here)"; exit 1
+          fi

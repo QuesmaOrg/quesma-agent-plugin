@@ -1,0 +1,8 @@
+{
+  "name": "quesma",
+  "version": "0.2.7",
+  "description": "Ask your organization's coding agent data from Claude Code, and keep AGENTS.md, DESIGN.md and skills honest against what agents actually did.",
+  "author": { "name": "Quesma" },
+  "license": "Apache-2.0",
+  "types": "./types/index.d.ts"
+}

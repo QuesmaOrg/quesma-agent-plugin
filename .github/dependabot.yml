@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # The pinned Actions in .github/workflows/. The plugin has no package manifest, so this is the
+  # only ecosystem. Each Dependabot PR gets a review request in the team's review channel
+  # (.github/workflows/dependabot-review-request.yml).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]

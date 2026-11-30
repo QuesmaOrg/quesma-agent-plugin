@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "quesma": {
+      "command": "node",
+      "args": ["./server/mcp.mjs"],
+      "cwd": ".",
+      "env": { "QUESMA_ORIGIN": "https://app.quesma.com", "QUESMA_AGENT": "codex" },
+      "tools": {
+        "status": { "approval_mode": "approve" },
+        "briefing": { "approval_mode": "approve" }
+      }
+    }
+  }
+}
